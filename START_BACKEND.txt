@@ -1,0 +1,96 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║                        START BACKEND - INSTRUCTIONS                          ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+✅ CONFIGURATION UPDATED
+════════════════════════
+
+Backend Port: 5001 (changed from 5000 to avoid conflict)
+Frontend Port: 8080
+CORS: Configured for port 8080
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 START BACKEND NOW
+════════════════════
+
+Run these commands in your terminal:
+
+cd C:\Users\aravi\Lab\psg-lab-track\backend
+npm run dev
+
+Expected Output:
+  ✅ Database connected successfully
+  ✅ Database connection verified
+  🚀 Server running on port 5001
+  📍 Environment: development
+  🌐 CORS enabled for: http://localhost:8080
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ VERIFY BACKEND IS RUNNING
+═════════════════════════════
+
+Open browser and go to:
+  http://localhost:5001/health
+
+Should show:
+  {"status":"ok","timestamp":"..."}
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🌐 ACCESS YOUR APPLICATION
+═══════════════════════════
+
+Frontend: http://localhost:8080
+Backend:  http://localhost:5001
+
+Login with:
+  Email: principal@psg.edu
+  Password: password123
+
+Or register new user:
+  http://localhost:8080/register
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🐛 IF BACKEND STILL WON'T START
+════════════════════════════════
+
+Problem: Port 5001 also in use
+
+Solution 1 - Kill the old process on port 5000:
+  Get-Process -Id 31280 | Stop-Process -Force
+
+Solution 2 - Use different port:
+  1. Edit backend/.env
+  2. Change PORT=5001 to PORT=5002
+  3. Edit .env (frontend)
+  4. Change VITE_API_URL to http://localhost:5002/api
+  5. Restart both servers
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📝 CURRENT STATUS
+═════════════════
+
+✅ Database: Connected and seeded
+✅ Frontend: Running on port 8080
+✅ Backend Config: Updated to port 5001
+✅ CORS: Configured for port 8080
+⏳ Backend: Ready to start
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 NEXT STEPS
+═════════════
+
+1. Run backend: npm run dev
+2. Keep terminal open
+3. Go to: http://localhost:8080
+4. Login or register
+5. Test all features!
+
+═══════════════════════════════════════════════════════════════════════════════

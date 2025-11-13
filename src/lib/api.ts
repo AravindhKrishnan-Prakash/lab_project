@@ -1,21 +1,13 @@
-import axios from 'axios';
-import { User, Equipment, Lab, Verification, Department } from '@/types';
-import { 
-  users, 
-  equipment as mockEquipment, 
-  labs as mockLabs, 
-  verifications as mockVerifications,
-  departments as mockDepartments,
-  mockCredentials 
-} from '@/data/mockData';
+import axios from "axios";
+import { User, Equipment, Lab, Verification, Department } from "@/types";
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5001/api",
 });
 
 // Request interceptor to add auth token
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('token');
+  const token = localStorage.getItem("token");
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
@@ -27,161 +19,101 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      localStorage.removeItem('token');
-      localStorage.removeItem('user');
-      window.location.href = '/login';
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      window.location.href = "/login";
     }
     return Promise.reject(error);
   }
 );
 
-// Mock API delay
-const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
-
 // Auth API
 export const authApi = {
+  register: async (data: {
+    name: string;
+    email: string;
+    password: string;
+    role: string;
+    phone?: string;
+    departmentId?: string;
+  }) => {
+    const response = await api.post("/auth/register", data);
+    return response.data;
+  },
+
   login: async (email: string, password: string) => {
-    await delay(500);
-    const credentials = mockCredentials[email as keyof typeof mockCredentials];
-    
-    if (credentials && credentials.password === password) {
-      const token = `mock-token-${Date.now()}`;
-      return {
-        user: credentials.user,
-        token,
-      };
-    }
-    throw new Error('Invalid credentials');
+    const response = await api.post("/auth/login", { email, password });
+    return response.data;
   },
 
   logout: async () => {
-    await delay(200);
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
   },
 
   getMe: async () => {
-    await delay(300);
-    const userStr = localStorage.getItem('user');
-    if (userStr) {
-      return JSON.parse(userStr) as User;
-    }
-    throw new Error('Not authenticated');
+    const response = await api.get("/auth/me");
+    return response.data;
   },
 };
 
 // Equipment API
 export const equipmentApi = {
-  getAll: async (filters?: { 
-    search?: string; 
-    status?: string; 
-    labId?: string; 
+  getAll: async (filters?: {
+    search?: string;
+    status?: string;
+    labId?: string;
     departmentId?: string;
   }) => {
-    await delay(400);
-    let filtered = [...mockEquipment];
-    
-    if (filters?.search) {
-      const search = filters.search.toLowerCase();
-      filtered = filtered.filter(eq => 
-        eq.name.toLowerCase().includes(search) ||
-        eq.serialNo.toLowerCase().includes(search) ||
-        eq.make.toLowerCase().includes(search)
-      );
-    }
-    
-    if (filters?.status) {
-      filtered = filtered.filter(eq => eq.workingStatus === filters.status);
-    }
-    
-    if (filters?.labId) {
-      filtered = filtered.filter(eq => eq.labId === filters.labId);
-    }
-    
-    if (filters?.departmentId) {
-      filtered = filtered.filter(eq => eq.lab?.departmentId === filters.departmentId);
-    }
-    
-    return filtered;
+    const response = await api.get("/equipment", { params: filters });
+    return response.data;
   },
 
   getById: async (id: string) => {
-    await delay(300);
-    const item = mockEquipment.find(eq => eq.id === id);
-    if (!item) throw new Error('Equipment not found');
-    return item;
+    const response = await api.get(`/equipment/${id}`);
+    return response.data;
   },
 
   getByQRCode: async (qrCode: string) => {
-    await delay(300);
-    const item = mockEquipment.find(eq => eq.qrCode === qrCode);
-    if (!item) throw new Error('Equipment not found');
-    return item;
+    const response = await api.get(`/equipment/qr/${qrCode}`);
+    return response.data;
   },
 
   create: async (data: Partial<Equipment>) => {
-    await delay(500);
-    const newEquipment: Equipment = {
-      id: `eq-${mockEquipment.length + 1}`,
-      qrCode: `QR-${Date.now()}`,
-      ...data,
-    } as Equipment;
-    mockEquipment.push(newEquipment);
-    return newEquipment;
+    const response = await api.post("/equipment", data);
+    return response.data;
   },
 
   update: async (id: string, data: Partial<Equipment>) => {
-    await delay(500);
-    const index = mockEquipment.findIndex(eq => eq.id === id);
-    if (index === -1) throw new Error('Equipment not found');
-    mockEquipment[index] = { ...mockEquipment[index], ...data };
-    return mockEquipment[index];
+    const response = await api.put(`/equipment/${id}`, data);
+    return response.data;
   },
 
   delete: async (id: string) => {
-    await delay(500);
-    const index = mockEquipment.findIndex(eq => eq.id === id);
-    if (index === -1) throw new Error('Equipment not found');
-    mockEquipment.splice(index, 1);
+    await api.delete(`/equipment/${id}`);
   },
 };
 
 // Lab API
 export const labApi = {
   getAll: async (filters?: { departmentId?: string }) => {
-    await delay(300);
-    let filtered = [...mockLabs];
-    
-    if (filters?.departmentId) {
-      filtered = filtered.filter(lab => lab.departmentId === filters.departmentId);
-    }
-    
-    return filtered;
+    const response = await api.get("/labs", { params: filters });
+    return response.data;
   },
 
   getById: async (id: string) => {
-    await delay(300);
-    const lab = mockLabs.find(l => l.id === id);
-    if (!lab) throw new Error('Lab not found');
-    return lab;
+    const response = await api.get(`/labs/${id}`);
+    return response.data;
   },
 
   create: async (data: Partial<Lab>) => {
-    await delay(500);
-    const newLab: Lab = {
-      id: `lab-${mockLabs.length + 1}`,
-      ...data,
-    } as Lab;
-    mockLabs.push(newLab);
-    return newLab;
+    const response = await api.post("/labs", data);
+    return response.data;
   },
 
   update: async (id: string, data: Partial<Lab>) => {
-    await delay(500);
-    const index = mockLabs.findIndex(l => l.id === id);
-    if (index === -1) throw new Error('Lab not found');
-    mockLabs[index] = { ...mockLabs[index], ...data };
-    return mockLabs[index];
+    const response = await api.put(`/labs/${id}`, data);
+    return response.data;
   },
 };
 
@@ -194,130 +126,63 @@ export const verificationApi = {
     equipmentId?: string;
     labId?: string;
   }) => {
-    await delay(400);
-    let filtered = [...mockVerifications];
-    
-    if (filters?.startDate) {
-      filtered = filtered.filter(v => new Date(v.verifiedAt) >= filters.startDate!);
-    }
-    
-    if (filters?.endDate) {
-      filtered = filtered.filter(v => new Date(v.verifiedAt) <= filters.endDate!);
-    }
-    
-    if (filters?.status) {
-      filtered = filtered.filter(v => v.status === filters.status);
-    }
-    
-    if (filters?.equipmentId) {
-      filtered = filtered.filter(v => v.equipmentId === filters.equipmentId);
-    }
-    
-    if (filters?.labId) {
-      filtered = filtered.filter(v => v.equipment?.labId === filters.labId);
-    }
-    
-    return filtered.sort((a, b) => new Date(b.verifiedAt).getTime() - new Date(a.verifiedAt).getTime());
+    const response = await api.get("/verifications", { params: filters });
+    return response.data;
   },
 
   create: async (data: Partial<Verification>) => {
-    await delay(500);
-    const newVerification: Verification = {
-      id: `ver-${mockVerifications.length + 1}`,
-      verifiedAt: new Date(),
-      ...data,
-    } as Verification;
-    mockVerifications.push(newVerification);
-    return newVerification;
+    const response = await api.post("/verifications", data);
+    return response.data;
   },
 
   getMonthlyStatus: async (month: number, year: number) => {
-    await delay(300);
-    const daysInMonth = new Date(year, month + 1, 0).getDate();
-    const dailyCounts: Record<number, number> = {};
-    
-    mockVerifications.forEach(v => {
-      const date = new Date(v.verifiedAt);
-      if (date.getMonth() === month && date.getFullYear() === year) {
-        const day = date.getDate();
-        dailyCounts[day] = (dailyCounts[day] || 0) + 1;
-      }
+    const response = await api.get("/verifications/monthly-status", {
+      params: { month, year },
     });
-    
-    return dailyCounts;
+    return response.data;
   },
 };
 
 // Dashboard API
 export const dashboardApi = {
   getOverview: async () => {
-    await delay(400);
-    const now = new Date();
-    const firstDayOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-    
-    const thisMonthVerifications = mockVerifications.filter(v => 
-      new Date(v.verifiedAt) >= firstDayOfMonth
-    );
-    
-    const needsAttention = mockEquipment.filter(eq => 
-      eq.workingStatus !== 'WORKING' || !eq.physicalPresence
-    );
-    
-    return {
-      totalEquipment: mockEquipment.length,
-      verifiedThisMonth: thisMonthVerifications.length,
-      pendingThisMonth: mockEquipment.length - thisMonthVerifications.length,
-      needsAttentionCount: needsAttention.length,
-      verificationRate: `${Math.round((thisMonthVerifications.length / mockEquipment.length) * 100)}%`,
-    };
+    const response = await api.get("/dashboard/overview");
+    return response.data;
   },
 };
 
 // Department API
 export const departmentApi = {
   getAll: async () => {
-    await delay(200);
-    return mockDepartments;
+    const response = await api.get("/departments");
+    return response.data;
   },
 };
 
 // User API
 export const userApi = {
   getAll: async () => {
-    await delay(300);
-    return users;
+    const response = await api.get("/users");
+    return response.data;
   },
 
   getById: async (id: string) => {
-    await delay(200);
-    const user = users.find(u => u.id === id);
-    if (!user) throw new Error('User not found');
-    return user;
+    const response = await api.get(`/users/${id}`);
+    return response.data;
   },
 
   create: async (data: Partial<User>) => {
-    await delay(500);
-    const newUser: User = {
-      id: `user-${users.length + 1}`,
-      ...data,
-    } as User;
-    users.push(newUser);
-    return newUser;
+    const response = await api.post("/users", data);
+    return response.data;
   },
 
   update: async (id: string, data: Partial<User>) => {
-    await delay(500);
-    const index = users.findIndex(u => u.id === id);
-    if (index === -1) throw new Error('User not found');
-    users[index] = { ...users[index], ...data };
-    return users[index];
+    const response = await api.put(`/users/${id}`, data);
+    return response.data;
   },
 
   delete: async (id: string) => {
-    await delay(500);
-    const index = users.findIndex(u => u.id === id);
-    if (index === -1) throw new Error('User not found');
-    users.splice(index, 1);
+    await api.delete(`/users/${id}`);
   },
 };
 

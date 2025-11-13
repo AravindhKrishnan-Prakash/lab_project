@@ -1,26 +1,32 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuthStore } from '@/stores/authStore';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Package } from 'lucide-react';
-import { ROUTES } from '@/lib/utils/constants';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  const { login } = useAuthStore();
+  const { login, isAuthenticated } = useAuthStore();
   const navigate = useNavigate();
+
+  // Redirect if already logged in
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate('/dashboard', { replace: true });
+    }
+  }, [isAuthenticated, navigate]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     try {
       await login(email, password);
-      navigate(ROUTES.DASHBOARD);
+      navigate('/dashboard');
     } catch (error) {
       // Error is handled in the store
     } finally {
@@ -79,13 +85,20 @@ export default function LoginPage() {
             </Button>
           </form>
 
+          <div className="mt-4 text-center text-sm">
+            <span className="text-muted-foreground">Don't have an account? </span>
+            <Link to="/register" className="text-primary hover:underline font-medium">
+              Register
+            </Link>
+          </div>
+
           <div className="mt-6 p-4 bg-muted rounded-lg">
             <p className="text-sm font-medium mb-2">Demo Credentials:</p>
             <div className="text-xs space-y-1 text-muted-foreground">
               <p>principal@psg.edu / password123</p>
               <p>hod.cse@psg.edu / password123</p>
-              <p>faculty@psg.edu / password123</p>
-              <p>assistant@psg.edu / password123</p>
+              <p>faculty.cse@psg.edu / password123</p>
+              <p>lab.cse@psg.edu / password123</p>
             </div>
           </div>
         </CardContent>

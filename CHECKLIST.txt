@@ -1,0 +1,292 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║                   PSG LAB TRACK - SETUP CHECKLIST                            ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Follow this checklist step by step:
+
+═══════════════════════════════════════════════════════════════════════════════
+
+PREREQUISITES
+═════════════
+
+[ ] PostgreSQL installed (version 14+)
+    Command: psql --version
+    
+[ ] Node.js installed (version 18+)
+    Command: node --version
+    
+[ ] pgAdmin 4 installed (comes with PostgreSQL)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+DATABASE SETUP (Using pgAdmin)
+═══════════════════════════════
+
+[ ] Open pgAdmin 4
+
+[ ] Connect to PostgreSQL server
+    - Enter your password
+
+[ ] Create database
+    - Right-click "Databases"
+    - Create → Database
+    - Name: psg_lab_track
+    - Click Save
+
+[ ] Verify database created
+    - See "psg_lab_track" in Databases list
+
+═══════════════════════════════════════════════════════════════════════════════
+
+BACKEND CONFIGURATION
+═════════════════════
+
+[ ] Open file: psg-lab-track/backend/.env
+
+[ ] Update DB_PASSWORD with your PostgreSQL password
+    DB_PASSWORD=your_actual_password_here
+
+[ ] Save the file
+
+═══════════════════════════════════════════════════════════════════════════════
+
+BACKEND SETUP (Terminal Commands)
+══════════════════════════════════
+
+[ ] Open Command Prompt/PowerShell
+
+[ ] Navigate to backend folder
+    cd psg-lab-track\backend
+
+[ ] Install dependencies
+    npm install
+    (Wait for completion...)
+
+[ ] Test database connection
+    npm run test-db
+    Expected: ✅ Database connection successful!
+
+[ ] Run migrations (create tables)
+    npm run migrate
+    Expected: ✅ Database tables created successfully
+
+[ ] Seed sample data
+    npm run seed
+    Expected: ✅ Database seeded successfully
+
+[ ] Start backend server
+    npm run dev
+    Expected: 🚀 Server running on port 5000
+    
+    ⚠️ KEEP THIS TERMINAL OPEN!
+
+═══════════════════════════════════════════════════════════════════════════════
+
+VERIFY IN pgAdmin
+═════════════════
+
+[ ] In pgAdmin, expand:
+    Databases → psg_lab_track → Schemas → public → Tables
+
+[ ] Verify 5 tables exist:
+    [ ] departments
+    [ ] equipment
+    [ ] labs
+    [ ] users
+    [ ] verifications
+
+[ ] Check data in users table:
+    - Right-click "users" table
+    - View/Edit Data → All Rows
+    - Should see 5 users
+
+═══════════════════════════════════════════════════════════════════════════════
+
+FRONTEND SETUP (New Terminal)
+══════════════════════════════
+
+[ ] Open NEW Command Prompt/PowerShell window
+
+[ ] Navigate to project root
+    cd psg-lab-track
+
+[ ] Install dependencies
+    npm install
+    (Wait for completion...)
+
+[ ] Start frontend server
+    npm run dev
+    Expected: ➜  Local:   http://localhost:5173/
+    
+    ⚠️ KEEP THIS TERMINAL OPEN TOO!
+
+═══════════════════════════════════════════════════════════════════════════════
+
+TEST APPLICATION
+════════════════
+
+[ ] Open browser
+
+[ ] Go to: http://localhost:5173
+
+[ ] See login page
+
+[ ] Login with test credentials:
+    Email: principal@psg.edu
+    Password: password123
+
+[ ] Click "Sign In"
+
+[ ] See dashboard with:
+    [ ] Statistics cards
+    [ ] Charts
+    [ ] Equipment list
+    [ ] Navigation menu
+
+═══════════════════════════════════════════════════════════════════════════════
+
+VERIFY FEATURES
+═══════════════
+
+[ ] Dashboard loads with data
+
+[ ] Click "Equipment" in sidebar
+    [ ] See list of equipment
+
+[ ] Click "Labs" in sidebar
+    [ ] See list of labs
+
+[ ] Click "Users" in sidebar
+    [ ] See list of users
+
+[ ] Try creating new equipment
+    [ ] Click "Add Equipment"
+    [ ] Fill form
+    [ ] Submit
+
+═══════════════════════════════════════════════════════════════════════════════
+
+FINAL VERIFICATION
+══════════════════
+
+[ ] Backend terminal shows: "Server running on port 5000"
+
+[ ] Frontend terminal shows: "Local: http://localhost:5173/"
+
+[ ] Browser shows dashboard with real data
+
+[ ] No errors in browser console (F12)
+
+[ ] Can navigate between pages
+
+[ ] Can logout and login again
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎉 SUCCESS CRITERIA
+═══════════════════
+
+✅ PostgreSQL running
+✅ Database "psg_lab_track" exists
+✅ 5 tables created
+✅ Sample data loaded
+✅ Backend server running (port 5000)
+✅ Frontend server running (port 5173)
+✅ Can login successfully
+✅ Dashboard shows data
+✅ All features accessible
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📝 QUICK COMMANDS REFERENCE
+═══════════════════════════
+
+Backend:
+  cd psg-lab-track\backend
+  npm install
+  npm run test-db
+  npm run migrate
+  npm run seed
+  npm run dev
+
+Frontend:
+  cd psg-lab-track
+  npm install
+  npm run dev
+
+Access:
+  Frontend: http://localhost:5173
+  Backend:  http://localhost:5000
+  Health:   http://localhost:5000/health
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔑 TEST CREDENTIALS
+═══════════════════
+
+Principal:      principal@psg.edu     / password123
+HOD:            hod.cse@psg.edu       / password123
+Faculty:        faculty.cse@psg.edu   / password123
+Lab Assistant:  lab.cse@psg.edu       / password123
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🐛 TROUBLESHOOTING
+══════════════════
+
+Problem: Database connection failed
+Solution: 
+  1. Check PostgreSQL is running
+  2. Verify password in backend/.env
+  3. Ensure database exists
+
+Problem: Port already in use
+Solution:
+  taskkill /F /IM node.exe
+  Then restart servers
+
+Problem: Login not working
+Solution:
+  1. Check backend is running
+  2. Run: npm run test-db
+  3. Check browser console (F12)
+
+Problem: No data showing
+Solution:
+  1. Run: npm run seed
+  2. Refresh browser
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📚 DOCUMENTATION FILES
+══════════════════════
+
+For detailed help, see:
+  - SETUP_STEPS.md          (Step-by-step guide)
+  - QUICK_START.md          (Quick setup)
+  - SETUP_GUIDE.md          (Detailed guide)
+  - backend/README.md       (Backend docs)
+  - API_DOCUMENTATION.md    (API reference)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ COMPLETION
+═════════════
+
+When all checkboxes are checked, your application is ready!
+
+You can now:
+  ✅ Manage equipment
+  ✅ Generate QR codes
+  ✅ Verify equipment
+  ✅ View analytics
+  ✅ Manage users
+  ✅ Create reports
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎉 Congratulations! PSG Lab Track is ready to use!
+
+═══════════════════════════════════════════════════════════════════════════════

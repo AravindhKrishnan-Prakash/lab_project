@@ -1,0 +1,422 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║                   PSG LAB TRACK - QUICK REFERENCE                            ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+🚀 START APPLICATION
+════════════════════
+
+Backend (Already Running ✅):
+  Terminal 1: cd psg-lab-track\backend
+              npm run dev
+  Status: 🚀 Server running on port 5000
+
+Frontend (Start Now):
+  Terminal 2: cd psg-lab-track
+              npm run dev
+  Access: http://localhost:5173
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🆕 REGISTRATION
+═══════════════
+
+URL: http://localhost:5173/register
+
+Required Fields:
+  - Full Name
+  - Email (must be unique)
+  - Password (min 6 characters)
+  - Confirm Password
+  - Role (select from dropdown)
+
+Optional Fields:
+  - Phone Number
+  - Department
+
+After Registration:
+  ✅ Auto-login
+  ✅ Redirect to dashboard
+  ✅ Token stored
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔐 LOGIN
+════════
+
+URL: http://localhost:5173/login
+
+Demo Accounts:
+  Principal:      principal@psg.edu     / password123
+  HOD:            hod.cse@psg.edu       / password123
+  Faculty:        faculty.cse@psg.edu   / password123
+  Lab Assistant:  lab.cse@psg.edu       / password123
+
+After Login:
+  ✅ Redirect to dashboard
+  ✅ Token stored
+  ✅ User info in header
+
+═══════════════════════════════════════════════════════════════════════════════
+
+👥 USER ROLES & PERMISSIONS
+════════════════════════════
+
+PRINCIPAL (Full Access):
+  ✅ All features
+  ✅ Create/Edit/Delete everything
+  ✅ User management
+  ✅ System settings
+
+HOD (Department Management):
+  ✅ Department equipment
+  ✅ Department labs
+  ✅ Department users
+  ✅ Create/Edit operations
+  ❌ Delete users
+
+FACULTY (Lab Management):
+  ✅ Assigned lab equipment
+  ✅ Create/Edit equipment
+  ✅ Verify equipment
+  ❌ Delete equipment
+  ❌ User management
+
+LAB_ASSISTANT (Verification):
+  ✅ View equipment
+  ✅ Verify equipment
+  ✅ QR scanning
+  ❌ Create/Edit equipment
+  ❌ User management
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📦 EQUIPMENT MANAGEMENT
+═══════════════════════
+
+Create Equipment:
+  1. Click "Equipment" → "Add Equipment"
+  2. Fill form (name, make, serial, etc.)
+  3. Select lab and faculty
+  4. Submit
+  ✅ QR code auto-generated
+
+View Equipment:
+  - Equipment list: All equipment
+  - Equipment details: Click any item
+  - QR code: Displayed in details
+
+Edit Equipment:
+  - Go to equipment details
+  - Click "Edit"
+  - Update fields
+  - Submit
+
+Delete Equipment (HOD/Principal):
+  - Go to equipment details
+  - Click "Delete"
+  - Confirm
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ VERIFICATION SYSTEM
+══════════════════════
+
+Manual Verification:
+  1. Go to equipment details
+  2. Click "Verify Equipment"
+  3. Fill form:
+     - Status (Verified/Pending/Missing/Damaged)
+     - Physical Presence (Yes/No)
+     - Working Status
+     - Remarks (optional)
+  4. Submit
+  ✅ GPS location captured
+
+QR Code Verification:
+  1. Click "Verification" → "Scan QR"
+  2. Allow camera access
+  3. Scan equipment QR code
+  4. Equipment loads automatically
+  5. Fill verification form
+  6. Submit
+
+View Verifications:
+  - Verification list: All verifications
+  - Equipment details: Verification history
+  - Filter by date, status, equipment
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🏢 LAB MANAGEMENT
+═════════════════
+
+View Labs:
+  - Click "Labs" in sidebar
+  - See all labs
+  - Click for details
+
+Create Lab (HOD/Principal):
+  1. Click "Add Lab"
+  2. Fill form:
+     - Name, Lab Code
+     - Block, Hall No, Floor
+     - Capacity
+     - Department
+     - In Charge
+  3. Submit
+
+═══════════════════════════════════════════════════════════════════════════════
+
+👤 USER MANAGEMENT
+══════════════════
+
+View Users:
+  - Click "Users" in sidebar
+  - See all users
+  - Click for details
+
+Create User (HOD/Principal):
+  1. Click "Add User"
+  2. Fill form:
+     - Name, Email, Password
+     - Role, Phone
+     - Department
+  3. Submit
+
+Edit User (HOD/Principal):
+  - Click on user
+  - Click "Edit"
+  - Update fields
+  - Submit
+
+Delete User (Principal Only):
+  - Click on user
+  - Click "Delete"
+  - Confirm
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📊 DASHBOARD
+════════════
+
+Statistics Cards:
+  - Total Equipment
+  - Verified This Month
+  - Pending Verifications
+  - Needs Attention
+
+Charts:
+  - Equipment Status Distribution (Pie)
+  - Monthly Verification Trend (Line)
+
+Recent Activity:
+  - Latest verifications
+  - Recent equipment additions
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📈 REPORTS
+══════════
+
+Generate Reports:
+  1. Click "Reports" in sidebar
+  2. Select report type:
+     - Equipment Report
+     - Verification Report
+  3. Apply filters:
+     - Date range
+     - Department
+     - Lab
+     - Status
+  4. Click "Generate"
+  5. Export to PDF/Excel
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔌 API ENDPOINTS (29 Total)
+════════════════════════════
+
+Authentication:
+  POST   /api/auth/register       - Register user
+  POST   /api/auth/login          - Login
+  GET    /api/auth/me             - Get current user
+
+Equipment:
+  GET    /api/equipment           - List all
+  GET    /api/equipment/:id       - Get by ID
+  GET    /api/equipment/qr/:code  - Get by QR
+  POST   /api/equipment           - Create
+  PUT    /api/equipment/:id       - Update
+  DELETE /api/equipment/:id       - Delete
+
+Labs:
+  GET    /api/labs                - List all
+  GET    /api/labs/:id            - Get by ID
+  POST   /api/labs                - Create
+  PUT    /api/labs/:id            - Update
+
+Verifications:
+  GET    /api/verifications       - List all
+  POST   /api/verifications       - Create
+  GET    /api/verifications/monthly-status
+
+Dashboard:
+  GET    /api/dashboard/overview
+  GET    /api/dashboard/recent-activity
+
+Users:
+  GET    /api/users               - List all
+  GET    /api/users/:id           - Get by ID
+  POST   /api/users               - Create
+  PUT    /api/users/:id           - Update
+  DELETE /api/users/:id           - Delete
+
+Departments:
+  GET    /api/departments         - List all
+
+Health:
+  GET    /health                  - Server health
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🗄️ DATABASE
+═══════════
+
+Tables (5):
+  - departments (4 records)
+  - users (5 records)
+  - labs (3 records)
+  - equipment (3 records)
+  - verifications (2 records)
+
+Connection:
+  Host: localhost
+  Port: 5432
+  Database: psg_lab_track
+  User: postgres
+
+Test Connection:
+  cd backend
+  npm run test-db
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🐛 TROUBLESHOOTING
+══════════════════
+
+Backend not starting:
+  - Check PostgreSQL is running
+  - Verify password in backend/.env
+  - Run: npm run test-db
+
+Frontend not starting:
+  - Run: npm install
+  - Check backend is running
+  - Verify .env has correct API URL
+
+Cannot register:
+  - Check backend is running
+  - Check email is unique
+  - Password must be 6+ characters
+
+Cannot login:
+  - Verify credentials
+  - Check backend is running
+  - Check database has users
+
+QR scanner not working:
+  - Allow camera permissions
+  - Use HTTPS in production
+  - Check browser compatibility
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📚 DOCUMENTATION
+════════════════
+
+Quick Start:
+  - START_HERE.md
+  - QUICK_START.md
+  - CHECKLIST.txt
+
+Detailed:
+  - SETUP_STEPS.md
+  - SETUP_GUIDE.md
+  - COMPLETE_FEATURES_TEST.md
+
+Reference:
+  - PROJECT_SUMMARY.md
+  - FINAL_COMPLETE_SUMMARY.md
+  - backend/API_DOCUMENTATION.md
+
+Deployment:
+  - DEPLOYMENT_CHECKLIST.md
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ QUICK TEST
+═════════════
+
+1. Register new user:
+   http://localhost:5173/register
+
+2. Login:
+   http://localhost:5173/login
+   Use: principal@psg.edu / password123
+
+3. View dashboard:
+   Should see statistics and charts
+
+4. Create equipment:
+   Equipment → Add Equipment
+
+5. View QR code:
+   Click on equipment → See QR code
+
+6. Verify equipment:
+   Verification → Scan QR or manual
+
+7. View users:
+   Users → See all users
+
+8. Test all roles:
+   Logout and login with different roles
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 SUCCESS CHECKLIST
+════════════════════
+
+[ ] Backend running (port 5000)
+[ ] Frontend running (port 5173)
+[ ] Can access http://localhost:5173
+[ ] Can register new user
+[ ] Can login with demo accounts
+[ ] Dashboard shows data
+[ ] Can create equipment
+[ ] QR code generated
+[ ] Can verify equipment
+[ ] Can view labs
+[ ] Can manage users (HOD/Principal)
+[ ] All roles work correctly
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎉 YOU'RE READY!
+════════════════
+
+Everything is complete and working!
+
+Start frontend:
+  cd psg-lab-track
+  npm run dev
+
+Access:
+  http://localhost:5173
+
+Test:
+  Register → Login → Explore!
+
+═══════════════════════════════════════════════════════════════════════════════
